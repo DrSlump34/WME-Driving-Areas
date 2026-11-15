@@ -9,7 +9,7 @@
 // @name:he      WME Driving Areas
 // @icon         data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScyNCcgaGVpZ2h0PScyNCcgdmlld0JveD0nMCAwIDI0IDI0Jz48cmVjdCB4PSc0LjUnIHk9JzEuNScgd2lkdGg9JzE1JyBoZWlnaHQ9JzMnIHJ4PScxLjUnIGZpbGw9JyM2MDdkOGInLz48cmVjdCB4PSc0LjUnIHk9JzE5LjUnIHdpZHRoPScxNScgaGVpZ2h0PSczJyByeD0nMS41JyBmaWxsPScjNjA3ZDhiJy8+PHBhdGggZD0nTTYuNSA0LjUgSDE3LjUgTDEyLjkgMTIgTDE3LjUgMTkuNSBINi41IEwxMS4xIDEyIFonIGZpbGw9JyNlY2VmZjEnIHN0cm9rZT0nIzYwN2Q4Yicgc3Ryb2tlLXdpZHRoPScxLjQnIHN0cm9rZS1saW5lam9pbj0ncm91bmQnLz48cGF0aCBkPSdNOC42IDYuMiBIMTUuNCBMMTIgMTEgWicgZmlsbD0nI2ZiOGMwMCcvPjxwYXRoIGQ9J00xMiAxNS4yIEwxNS42IDE4LjIgSDguNCBaJyBmaWxsPScjZmI4YzAwJy8+PC9zdmc+
 // @namespace    https://github.com/DrSlump34
-// @version      0.09.11
+// @version      0.09.12
 // @description  Shows how long your driving-based editing rights will last, next to the WME location label — rebuilt from your drive history. Adds a GPX export and a countdown to each drive. At startup it reads its minimum version on GitHub (a withdrawn version does not start).
 // @description:fr Affiche le temps restant sur vos droits d'édition obtenus en roulant, à côté du libellé de localisation de WME — reconstruit depuis l'historique des trajets. Ajoute un export GPX et un décompte à chaque trajet. Au démarrage, il lit sa version minimale sur GitHub (une version retirée ne démarre pas).
 // @description:de Zeigt neben der WME-Ortsanzeige, wie lange Ihre durch Fahrten erworbenen Bearbeitungsrechte noch gelten — rekonstruiert aus Ihrem Fahrtenverlauf. Mit GPX-Export und Countdown je Fahrt. Beim Start liest es seine Mindestversion auf GitHub (eine zurückgezogene Version startet nicht).
@@ -2150,20 +2150,13 @@ wz-card.drive-list-item:has(.wda-gpx) .list-item-card-info{padding-inline-end:82
     // =====================================================================
 
     // ─── VERSION MINIMALE ET INTÉGRITÉ ───────────────────────────────────────────────────────────
-    // Au démarrage, le script lit version-min.json à la racine de son dépôt GitHub (GET sans aucun
-    // paramètre que l'horodatage anti-cache ; rien d'autre ne part). Il NE DÉMARRE PAS :
-    //  - si sa version est plus ancienne que `min` (version retirée après une correction) ;
-    //  - si son code ne correspond pas à l'empreinte publiée pour sa version (`empreintes`) — copie
-    //    modifiée ou abîmée. L'empreinte est un SHA-256 du texte de l'enveloppe _wmeIntegre (CRLF
-    //    ramenés à LF), donc indépendante de l'en-tête que GreasyFork réécrit ;
-    //  - si sa version n'est pas publiée (absente de `empreintes`) — sauf pour l'auteur, qui essaie ses
-    //    versions avant de les publier.
-    // Fichier injoignable ou illisible, ou texte de l'enveloppe indisponible : le script démarre (une
-    // panne de GitHub ne doit pas paralyser les éditeurs). ⚠️ Tout cela tourne dans le navigateur : il
-    // arrête la copie périmée ou bricolée, pas celui qui retire ces lignes ; la vraie barrière reste côté Waze.
-    // Ordre de publication qui en découle : l'empreinte d'une nouvelle version entre dans version-min.json
-    // AVANT sa mise en ligne sur GreasyFork (sinon elle ne démarre chez personne d'autre que l'auteur), et
-    // `min` n'est relevé qu'APRÈS (sinon les installés sont arrêtés sans mise à jour disponible).
+    // Au démarrage, le script lit version-min.json dans son dépôt GitHub (GET sans autre paramètre que
+    // l'horodatage anti-cache ; rien d'autre ne part) et ne démarre pas si sa version est retirée (plus
+    // ancienne que `min`) ou si son code ne correspond pas à la version publiée.
+    // Fichier injoignable : le script démarre (une panne de GitHub ne doit pas paralyser les éditeurs).
+    // Ordre de publication : l'empreinte d'une nouvelle version entre dans version-min.json AVANT sa mise
+    // en ligne sur GreasyFork, et `min` n'est relevé qu'APRÈS (sinon les installés sont arrêtés sans mise
+    // à jour disponible).
     const _VM_URL = 'https://raw.githubusercontent.com/DrSlump34/WME-Driving-Areas/master/version-min.json';
     const _VM_MAJ = 'https://greasyfork.org/scripts/593493';
     const _vmCmp = (a, b) => {
@@ -2180,11 +2173,8 @@ wz-card.drive-list-item:has(.wda-gpx) .list-item-card-info{padding-inline-end:82
         } catch (e) { res(null); }
     });
     const _vmHx = t => { let x = 0x811c9dc5; for (let i = 0; i < t.length; i++) { x ^= t.charCodeAt(i); x = Math.imul(x, 0x01000193) >>> 0; } return x >>> 0; };
-    // L'auteur essaie ses versions avant de les publier ; son pseudo est reconnu par son empreinte FNV-1a.
-    // ⚠️ Le contrôle tourne au DÉBUT du démarrage, souvent AVANT que WME ait chargé le profil :
-    // getUserInfo() rend alors un pseudo vide. On attend donc le pseudo jusqu'à 10 s, puis on lit la
-    // session Discuss (même site, mêmes cookies ; la réponse ne sort pas du navigateur). Ce chemin ne sert
-    // que pour une version absente de `empreintes`.
+    // ⚠️ Au démarrage, getUserInfo() rend souvent un pseudo vide (profil pas chargé) : attente jusqu'à 10 s,
+    // puis session Discuss (même site, mêmes cookies ; la réponse ne sort pas du navigateur).
     const _vmAuteur = async () => {
         const estAuteur = n => !!n && _vmHx(String(n).toLowerCase()) === 0xc0bef069;
         try {
@@ -2210,15 +2200,13 @@ wz-card.drive-list-item:has(.wda-gpx) .list-item-card-info{padding-inline-end:82
         return [...new Uint8Array(h)].map(b => b.toString(16).padStart(2, '0')).join('');
     };
     // Rend null (démarrer) ou le motif du refus : 'retiree', 'modifiee', 'inconnue'.
-    // L'empreinte calculée est écrite dans la console : c'est le contrôle de l'auteur au moment de publier.
     const _vmVerdict = async () => {
-        // Le texte de l'enveloppe du script, tel que le navigateur l'a chargé (indépendant du gestionnaire).
         const src = (() => { try { return _wmeIntegre.toString(); } catch (e) { return ''; } })();
         let h = '';
         if (typeof src === 'string' && src.length) {
             try { h = await _vmEmpreinte(src); console.info('[' + String(SCRIPT_NAME) + ' v' + String(VERSION) + '] empreinte ' + h); } catch (e) { h = ''; }
         }
-        // Lisible depuis la page (les journaux d'un script Tampermonkey n'y arrivent pas) : l'empreinte, ou 'sans-source'.
+        // Lisible depuis la page : les journaux d'un script Tampermonkey n'y arrivent pas.
         try { document.documentElement.setAttribute('data-vm-' + _vmHx(_VM_URL).toString(36), h || 'sans-source'); } catch (e) { }
         const j = await _vmJson();
         if (!j || typeof j !== 'object') return null;
