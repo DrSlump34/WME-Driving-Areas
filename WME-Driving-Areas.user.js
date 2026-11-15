@@ -9,15 +9,15 @@
 // @name:he      WME Driving Areas
 // @icon         data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScyNCcgaGVpZ2h0PScyNCcgdmlld0JveD0nMCAwIDI0IDI0Jz48cmVjdCB4PSc0LjUnIHk9JzEuNScgd2lkdGg9JzE1JyBoZWlnaHQ9JzMnIHJ4PScxLjUnIGZpbGw9JyM2MDdkOGInLz48cmVjdCB4PSc0LjUnIHk9JzE5LjUnIHdpZHRoPScxNScgaGVpZ2h0PSczJyByeD0nMS41JyBmaWxsPScjNjA3ZDhiJy8+PHBhdGggZD0nTTYuNSA0LjUgSDE3LjUgTDEyLjkgMTIgTDE3LjUgMTkuNSBINi41IEwxMS4xIDEyIFonIGZpbGw9JyNlY2VmZjEnIHN0cm9rZT0nIzYwN2Q4Yicgc3Ryb2tlLXdpZHRoPScxLjQnIHN0cm9rZS1saW5lam9pbj0ncm91bmQnLz48cGF0aCBkPSdNOC42IDYuMiBIMTUuNCBMMTIgMTEgWicgZmlsbD0nI2ZiOGMwMCcvPjxwYXRoIGQ9J00xMiAxNS4yIEwxNS42IDE4LjIgSDguNCBaJyBmaWxsPScjZmI4YzAwJy8+PC9zdmc+
 // @namespace    https://github.com/DrSlump34
-// @version      0.09.10
-// @description  Shows how long your driving-based editing rights will last, next to the WME location label — rebuilt from your drive history. Adds a GPX export and a countdown to each drive.
-// @description:fr Affiche le temps restant sur vos droits d'édition obtenus en roulant, à côté du libellé de localisation de WME — reconstruit depuis l'historique des trajets. Ajoute un export GPX et un décompte à chaque trajet.
-// @description:de Zeigt neben der WME-Ortsanzeige, wie lange Ihre durch Fahrten erworbenen Bearbeitungsrechte noch gelten — rekonstruiert aus Ihrem Fahrtenverlauf. Mit GPX-Export und Countdown je Fahrt.
-// @description:es Muestra cuánto tiempo durarán sus permisos de edición obtenidos conduciendo, junto a la etiqueta de ubicación de WME — reconstruido desde su historial de viajes. Añade exportación GPX y una cuenta atrás por viaje.
-// @description:it Mostra quanto dureranno i permessi di modifica ottenuti guidando, accanto all'etichetta di posizione di WME — ricostruito dallo storico dei viaggi. Aggiunge l'esportazione GPX e un conto alla rovescia per ogni viaggio.
-// @description:pt-BR Mostra quanto tempo duram suas permissões de edição obtidas dirigindo, ao lado da etiqueta de localização do WME — reconstruído a partir do histórico de trajetos. Adiciona exportação GPX e uma contagem regressiva por trajeto.
-// @description:pt Mostra quanto tempo duram as suas permissões de edição obtidas a conduzir, ao lado da etiqueta de localização do WME — reconstruído a partir do histórico de trajetos. Adiciona exportação GPX e uma contagem decrescente por trajeto.
-// @description:he מציג כמה זמן יימשכו הרשאות העריכה שהושגו בנסיעה, לצד תווית המיקום של WME — משוחזר מהיסטוריית הנסיעות. מוסיף ייצוא GPX וספירה לאחור לכל נסיעה.
+// @version      0.09.11
+// @description  Shows how long your driving-based editing rights will last, next to the WME location label — rebuilt from your drive history. Adds a GPX export and a countdown to each drive. At startup it reads its minimum version on GitHub (a withdrawn version does not start).
+// @description:fr Affiche le temps restant sur vos droits d'édition obtenus en roulant, à côté du libellé de localisation de WME — reconstruit depuis l'historique des trajets. Ajoute un export GPX et un décompte à chaque trajet. Au démarrage, il lit sa version minimale sur GitHub (une version retirée ne démarre pas).
+// @description:de Zeigt neben der WME-Ortsanzeige, wie lange Ihre durch Fahrten erworbenen Bearbeitungsrechte noch gelten — rekonstruiert aus Ihrem Fahrtenverlauf. Mit GPX-Export und Countdown je Fahrt. Beim Start liest es seine Mindestversion auf GitHub (eine zurückgezogene Version startet nicht).
+// @description:es Muestra cuánto tiempo durarán sus permisos de edición obtenidos conduciendo, junto a la etiqueta de ubicación de WME — reconstruido desde su historial de viajes. Añade exportación GPX y una cuenta atrás por viaje. Al iniciarse, lee su versión mínima en GitHub (una versión retirada no se inicia).
+// @description:it Mostra quanto dureranno i permessi di modifica ottenuti guidando, accanto all'etichetta di posizione di WME — ricostruito dallo storico dei viaggi. Aggiunge l'esportazione GPX e un conto alla rovescia per ogni viaggio. All'avvio legge la sua versione minima su GitHub (una versione ritirata non si avvia).
+// @description:pt-BR Mostra quanto tempo duram suas permissões de edição obtidas dirigindo, ao lado da etiqueta de localização do WME — reconstruído a partir do histórico de trajetos. Adiciona exportação GPX e uma contagem regressiva por trajeto. Ao iniciar, lê sua versão mínima no GitHub (uma versão retirada não inicia).
+// @description:pt Mostra quanto tempo duram as suas permissões de edição obtidas a conduzir, ao lado da etiqueta de localização do WME — reconstruído a partir do histórico de trajetos. Adiciona exportação GPX e uma contagem decrescente por trajeto. Ao arrancar, lê a sua versão mínima no GitHub (uma versão retirada não arranca).
+// @description:he מציג כמה זמן יימשכו הרשאות העריכה שהושגו בנסיעה, לצד תווית המיקום של WME — משוחזר מהיסטוריית הנסיעות. מוסיף ייצוא GPX וספירה לאחור לכל נסיעה. בהפעלה הוא קורא את הגרסה המינימלית שלו ב-GitHub (גרסה שהוסרה לא תופעל).
 // @author       DrSlump34
 // @copyright    DrSlump34 2026
 // @license      MIT
@@ -28,9 +28,12 @@
 // @match        https://www.waze.com/*/editor*
 // @match        https://www.waze.com/editor*
 // @match        https://beta.waze.com/*/editor*
+// @match        https://beta.waze.com/editor*
 // @exclude      https://www.waze.com/*user/*editor/*
 // @exclude      https://www.waze.com/discuss/*
 // @exclude      https://www.waze.com/editor/sdk/*
+// @exclude      https://beta.waze.com/*user/*editor/*
+// @exclude      https://beta.waze.com/editor/sdk/*
 // @grant        GM_xmlhttpRequest
 // @grant        unsafeWindow
 // @connect      update.greasyfork.org
@@ -49,9 +52,10 @@
  *  trajets (l'onglet « Vos trajets ») :
  *    /app/Archive/List?count=50&minDistance=0&offset=N   → trajets datés
  *    /app/Archive/SessionGPS?id=<uuid>                   → la trace GPS de chacun
- *  Et le rayon du droit est donné par WME lui-même : user.editableMiles (4 → 6,437 km).
+ *  Et le rayon du droit se déduit du rang, par la règle que WME applique lui-même (milesDuRang :
+ *  4 mi → 6,437 km dès le niveau 4) ; le serveur ne l'envoie pas.
  *
- *  D'où le calcul : dernier passage à moins de editableMiles du point regardé, + la durée de
+ *  D'où le calcul : dernier passage à moins de ce rayon du point regardé, + la durée de
  *  validité (63 jours depuis novembre 2025, voir VALID_DAYS) = date de retrait.
  *
  *  L'archive des trajets (63 jours mesurés) couvre donc EXACTEMENT le droit : c'est la même
@@ -157,6 +161,8 @@
     let paneEl = null;
 
     const log = m => console.log('[WDA] ' + m);
+    // Texte d'origine extérieure (message d'erreur) avant insertion dans du HTML.
+    const escHtml = x => String(x).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
     // =====================================================================
     //  I18N — même mécanique que WCT : détection sur la locale de WME,
@@ -232,6 +238,8 @@
             pCacheEmpty: n => 'Dont ' + n + ' sans trace GPS (aucune route appariée par Waze) : ils n\'ouvrent aucun droit et ne comptent pas dans le calcul.',
             pCacheAt: d => 'Dernier chargement : ' + d + '. L’historique se recharge de lui-même au-delà de 12 h.',
             pRetention: n => 'Ces trajets (dates et traces) sont gardés dans ce navigateur, au plus ' + n + ' jours, pour votre seul compte.',
+            pNet: 'Ce que le script lit, et où',
+            pNetText: '<b>Sur waze.com</b>, avec votre session et rien vers un tiers : votre compte et vos zones (/app/Session), la liste de vos trajets et leurs traces GPS (/app/Archive/List, /app/Archive/SessionGPS). Ce sont les adresses de l’onglet « Vos trajets » de WME ; le SDK ne les donne pas. Après un premier chargement à la main, l’historique se recharge de lui-même au-delà de 12 h.<br><br><b>Hors de waze.com</b>, deux requêtes qui n’envoient rien d’autre que la requête elle-même : au démarrage, version-min.json sur GitHub (la version minimale et l’empreinte de chaque version publiée : une version retirée, ou une copie modifiée, ne démarre pas ; si GitHub ne répond pas en 7 s, le script démarre) ; au plus une fois par jour, le numéro de version publié sur GreasyFork.<br><br>Aucun trajet, aucune position, aucun pseudo ne quitte waze.com.',
             pCacheNotSaved: '⚠️ L’historique n’a pas pu être enregistré : la mémoire locale de waze.com est pleine. Il reste valable jusqu’à la fermeture de la page, et sera redemandé au prochain chargement.',
             pClear: 'Effacer l’historique local', pClearConfirm: 'Cliquer à nouveau pour effacer', pCleared: 'Historique local effacé.',
             pCacheCut: n => '⚠️ ' + n + ' trajet(s) n’ont pas pu être conservés : la mémoire locale de waze.com est pleine (elle est partagée avec vos autres scripts). Les plus anciens ont été jetés, et ils ne reviendront pas : l’archive de Waze ne remonte qu’environ 60 jours.',
@@ -296,6 +304,8 @@
             pCacheEmpty: n => 'Including ' + n + ' with no GPS trace (no road matched by Waze): they grant no rights and are left out of the estimate.',
             pCacheAt: d => 'Last loaded: ' + d + '. The history reloads by itself after 12 h.',
             pRetention: n => 'These drives (dates and traces) are kept in this browser, for at most ' + n + ' days, for your account only.',
+            pNet: 'What the script reads, and where',
+            pNetText: '<b>On waze.com</b>, with your session and nothing to any third party: your account and areas (/app/Session), your list of drives and their GPS traces (/app/Archive/List, /app/Archive/SessionGPS). These are the addresses of the WME “My drives” tab; the SDK does not provide them. After a first load by hand, the history reloads by itself after 12 h.<br><br><b>Outside waze.com</b>, two requests that send nothing but the request itself: at startup, version-min.json on GitHub (the minimum version and the fingerprint of each published version: a withdrawn version, or a modified copy, does not start; if GitHub does not answer within 7 s, the script starts); at most once a day, the version number published on GreasyFork.<br><br>No drive, no position, no username leaves waze.com.',
             pCacheNotSaved: '⚠️ The history could not be saved: the local storage of waze.com is full. It stays valid until the page is closed, and will be fetched again on the next load.',
             pClear: 'Clear local history', pClearConfirm: 'Click again to clear', pCleared: 'Local history cleared.',
             pCacheCut: n => '⚠️ ' + n + ' drive(s) could not be kept: the local storage of waze.com is full (it is shared with your other scripts). The oldest ones were dropped, and they will not come back: the Waze archive only goes back about 60 days.',
@@ -360,6 +370,8 @@
             pCacheEmpty: n => 'Davon ' + n + ' ohne GPS-Spur (keine Straße von Waze zugeordnet): sie gewähren keine Rechte und zählen nicht.',
             pCacheAt: d => 'Zuletzt geladen: ' + d + '. Der Verlauf lädt sich nach 12 Std. selbst neu.',
             pRetention: n => 'Diese Fahrten (Daten und Spuren) bleiben in diesem Browser, höchstens ' + n + ' Tage, nur für Ihr Konto.',
+            pNet: 'Was das Skript liest, und wo',
+            pNetText: '<b>Auf waze.com</b>, mit Ihrer Sitzung und nichts an Dritte: Ihr Konto und Ihre Gebiete (/app/Session), die Liste Ihrer Fahrten und deren GPS-Spuren (/app/Archive/List, /app/Archive/SessionGPS). Es sind die Adressen des WME-Reiters „Meine Fahrten“; das SDK liefert sie nicht. Nach einem ersten Laden von Hand lädt sich der Verlauf nach 12 Std. von selbst neu.<br><br><b>Außerhalb von waze.com</b> zwei Anfragen, die nichts außer der Anfrage selbst senden: beim Start version-min.json auf GitHub (Mindestversion und Fingerabdruck jeder veröffentlichten Version: eine zurückgezogene Version oder eine veränderte Kopie startet nicht; antwortet GitHub nicht binnen 7 s, startet das Skript); höchstens einmal am Tag die auf GreasyFork veröffentlichte Versionsnummer.<br><br>Keine Fahrt, keine Position, kein Benutzername verlässt waze.com.',
             pCacheNotSaved: '⚠️ Der Verlauf konnte nicht gespeichert werden: der lokale Speicher von waze.com ist voll. Er gilt bis zum Schließen der Seite und wird beim nächsten Laden erneut abgerufen.',
             pClear: 'Lokalen Verlauf löschen', pClearConfirm: 'Zum Löschen erneut klicken', pCleared: 'Lokaler Verlauf gelöscht.',
             pCacheCut: n => '⚠️ ' + n + ' Fahrt(en) konnten nicht behalten werden: der lokale Speicher von waze.com ist voll (er wird mit Ihren anderen Skripten geteilt). Die ältesten wurden verworfen und kommen nicht zurück: das Archiv von Waze reicht nur etwa 60 Tage zurück.',
@@ -424,6 +436,8 @@
             pCacheEmpty: n => 'De los cuales ' + n + ' sin traza GPS (ninguna vía emparejada por Waze): no otorgan permisos y no cuentan.',
             pCacheAt: d => 'Última carga: ' + d + '. El historial se recarga solo pasadas 12 h.',
             pRetention: n => 'Estos viajes (fechas y trazas) se guardan en este navegador, como mucho ' + n + ' días, solo para su cuenta.',
+            pNet: 'Qué lee el script, y dónde',
+            pNetText: '<b>En waze.com</b>, con su sesión y nada hacia terceros: su cuenta y sus áreas (/app/Session), la lista de sus viajes y sus trazas GPS (/app/Archive/List, /app/Archive/SessionGPS). Son las direcciones de la pestaña «Mis viajes» de WME; el SDK no las ofrece. Tras una primera carga manual, el historial se recarga solo pasadas 12 h.<br><br><b>Fuera de waze.com</b>, dos solicitudes que no envían nada más que la propia solicitud: al iniciarse, version-min.json en GitHub (la versión mínima y la huella de cada versión publicada: una versión retirada, o una copia modificada, no se inicia; si GitHub no responde en 7 s, el script se inicia); como mucho una vez al día, el número de versión publicado en GreasyFork.<br><br>Ningún viaje, ninguna posición, ningún nombre de usuario sale de waze.com.',
             pCacheNotSaved: '⚠️ No se ha podido guardar el historial: el almacenamiento local de waze.com está lleno. Sigue válido hasta cerrar la página y se volverá a pedir en la próxima carga.',
             pClear: 'Borrar el historial local', pClearConfirm: 'Pulse de nuevo para borrar', pCleared: 'Historial local borrado.',
             pCacheCut: n => '⚠️ ' + n + ' viaje(s) no se han podido conservar: el almacenamiento local de waze.com está lleno (se comparte con sus otros scripts). Se descartaron los más antiguos, y no volverán: el archivo de Waze solo abarca unos 60 días.',
@@ -488,6 +502,8 @@
             pCacheEmpty: n => 'Di cui ' + n + ' senza traccia GPS (nessuna strada associata da Waze): non danno permessi e non contano.',
             pCacheAt: d => 'Ultimo caricamento: ' + d + '. Lo storico si ricarica da solo dopo 12 ore.',
             pRetention: n => 'Questi viaggi (date e tracce) restano in questo browser, al massimo ' + n + ' giorni, solo per il tuo account.',
+            pNet: 'Cosa legge lo script, e dove',
+            pNetText: '<b>Su waze.com</b>, con la tua sessione e niente verso terzi: il tuo account e le tue aree (/app/Session), l\'elenco dei tuoi viaggi e le loro tracce GPS (/app/Archive/List, /app/Archive/SessionGPS). Sono gli indirizzi della scheda «I miei viaggi» di WME; l\'SDK non li fornisce. Dopo un primo caricamento manuale, lo storico si ricarica da solo dopo 12 h.<br><br><b>Fuori da waze.com</b>, due richieste che non inviano altro che la richiesta stessa: all\'avvio, version-min.json su GitHub (la versione minima e l\'impronta di ogni versione pubblicata: una versione ritirata, o una copia modificata, non si avvia; se GitHub non risponde entro 7 s, lo script si avvia); al massimo una volta al giorno, il numero di versione pubblicato su GreasyFork.<br><br>Nessun viaggio, nessuna posizione, nessun nome utente lascia waze.com.',
             pCacheNotSaved: '⚠️ Non è stato possibile salvare lo storico: la memoria locale di waze.com è piena. Resta valido fino alla chiusura della pagina e sarà richiesto di nuovo al prossimo caricamento.',
             pClear: 'Cancella lo storico locale', pClearConfirm: 'Clicca di nuovo per cancellare', pCleared: 'Storico locale cancellato.',
             pCacheCut: n => '⚠️ ' + n + ' viaggio/i non hanno potuto essere conservati: la memoria locale di waze.com è piena (è condivisa con gli altri script). I più vecchi sono stati scartati e non torneranno: l’archivio di Waze risale solo a circa 60 giorni.',
@@ -552,6 +568,8 @@
             pCacheEmpty: n => 'Dos quais ' + n + ' sem traço GPS (nenhuma via associada pelo Waze): não concedem permissões e não contam.',
             pCacheAt: d => 'Último carregamento: ' + d + '. O histórico se recarrega sozinho após 12 h.',
             pRetention: n => 'Esses trajetos (datas e traços) ficam neste navegador, no máximo ' + n + ' dias, apenas para a sua conta.',
+            pNet: 'O que o script lê, e onde',
+            pNetText: '<b>No waze.com</b>, com a sua sessão e nada para terceiros: sua conta e suas áreas (/app/Session), a lista dos seus trajetos e seus traços GPS (/app/Archive/List, /app/Archive/SessionGPS). São os endereços da aba “Meus trajetos” do WME; o SDK não os fornece. Depois de um primeiro carregamento manual, o histórico se recarrega sozinho após 12 h.<br><br><b>Fora do waze.com</b>, duas requisições que não enviam nada além da própria requisição: ao iniciar, version-min.json no GitHub (a versão mínima e a impressão digital de cada versão publicada: uma versão retirada, ou uma cópia modificada, não inicia; se o GitHub não responder em 7 s, o script inicia); no máximo uma vez por dia, o número da versão publicada no GreasyFork.<br><br>Nenhum trajeto, nenhuma posição, nenhum nome de usuário sai do waze.com.',
             pCacheNotSaved: '⚠️ Não foi possível salvar o histórico: o armazenamento local do waze.com está cheio. Ele vale até fechar a página e será pedido de novo no próximo carregamento.',
             pClear: 'Apagar o histórico local', pClearConfirm: 'Clique de novo para apagar', pCleared: 'Histórico local apagado.',
             pCacheCut: n => '⚠️ ' + n + ' trajeto(s) não puderam ser mantidos: o armazenamento local do waze.com está cheio (é compartilhado com seus outros scripts). Os mais antigos foram descartados e não voltarão: o arquivo do Waze só guarda cerca de 60 dias.',
@@ -616,6 +634,8 @@
             pCacheEmpty: n => 'Dos quais ' + n + ' sem traço GPS (nenhuma via associada pelo Waze): não concedem permissões e não contam.',
             pCacheAt: d => 'Último carregamento: ' + d + '. O histórico recarrega-se sozinho após 12 h.',
             pRetention: n => 'Estes trajetos (datas e traços) ficam neste navegador, no máximo ' + n + ' dias, apenas para a sua conta.',
+            pNet: 'O que o script lê, e onde',
+            pNetText: '<b>No waze.com</b>, com a sua sessão e nada para terceiros: a sua conta e as suas áreas (/app/Session), a lista dos seus trajetos e os respetivos traços GPS (/app/Archive/List, /app/Archive/SessionGPS). São os endereços do separador “Os meus trajetos” do WME; o SDK não os fornece. Depois de um primeiro carregamento manual, o histórico recarrega-se sozinho ao fim de 12 h.<br><br><b>Fora do waze.com</b>, dois pedidos que não enviam nada além do próprio pedido: ao arrancar, version-min.json no GitHub (a versão mínima e a impressão digital de cada versão publicada: uma versão retirada, ou uma cópia modificada, não arranca; se o GitHub não responder em 7 s, o script arranca); no máximo uma vez por dia, o número da versão publicada no GreasyFork.<br><br>Nenhum trajeto, nenhuma posição, nenhum nome de utilizador sai do waze.com.',
             pCacheNotSaved: '⚠️ Não foi possível guardar o histórico: o armazenamento local do waze.com está cheio. Vale até fechar a página e será pedido de novo no próximo carregamento.',
             pClear: 'Apagar o histórico local', pClearConfirm: 'Clique novamente para apagar', pCleared: 'Histórico local apagado.',
             pCacheCut: n => '⚠️ ' + n + ' trajeto(s) não puderam ser mantidos: o armazenamento local do waze.com está cheio (é partilhado com os seus outros scripts). Os mais antigos foram descartados e não voltarão: o arquivo do Waze só guarda cerca de 60 dias.',
@@ -680,6 +700,8 @@
             pCacheEmpty: n => 'מתוכן ' + n + ' ללא מסלול GPS (Waze לא התאים אף כביש): הן אינן מעניקות הרשאות ואינן נספרות.',
             pCacheAt: d => 'טעינה אחרונה: ' + d + '. ההיסטוריה נטענת מחדש מעצמה אחרי 12 שעות.',
             pRetention: n => 'נסיעות אלה (תאריכים ומסלולים) נשמרות בדפדפן זה, לכל היותר ' + (n === 1 ? 'יום אחד' : n + ' ימים') + ', לחשבונך בלבד.',
+            pNet: 'מה הסקריפט קורא, ומאיפה',
+            pNetText: '<b>ב-waze.com</b>, עם החיבור שלך ובלי שום דבר לצד שלישי: החשבון והאזורים שלך (/app/Session), רשימת הנסיעות שלך ומסלולי ה-GPS שלהן (/app/Archive/List, /app/Archive/SessionGPS). אלה הכתובות של הלשונית „הנסיעות שלי” ב-WME; ה-SDK אינו מספק אותן. אחרי טעינה ראשונה ידנית, ההיסטוריה נטענת מחדש מעצמה לאחר 12 שעות.<br><br><b>מחוץ ל-waze.com</b>, שתי בקשות שאינן שולחות דבר מלבד הבקשה עצמה: בהפעלה, version-min.json ב-GitHub (הגרסה המינימלית וטביעת האצבע של כל גרסה שפורסמה: גרסה שהוסרה, או עותק ששונה, לא יופעלו; אם GitHub לא עונה תוך 7 שניות, הסקריפט מופעל); לכל היותר פעם ביום, מספר הגרסה שפורסמה ב-GreasyFork.<br><br>שום נסיעה, שום מיקום ושום שם משתמש אינם יוצאים מ-waze.com.',
             pCacheNotSaved: '⚠️ לא ניתן היה לשמור את ההיסטוריה: האחסון המקומי של waze.com מלא. היא תקפה עד לסגירת הדף ותתבקש שוב בטעינה הבאה.',
             pClear: 'מחיקת ההיסטוריה המקומית', pClearConfirm: 'לחצו שוב כדי למחוק', pCleared: 'ההיסטוריה המקומית נמחקה.',
             pCacheCut: n => '⚠️ ' + n + ' נסיעות לא נשמרו: האחסון המקומי של waze.com מלא (הוא משותף עם הסקריפטים האחרים שלך). הישנות ביותר נמחקו והן לא יחזרו: הארכיון של Waze שומר רק כ-60 יום.',
@@ -839,8 +861,8 @@
         return r.json();
     }
 
-    // Le rayon est LU (editableMiles), jamais déduit du niveau : une table 1/2/3/4 miles codée
-    // en dur est une borne qui se périme sans prévenir.
+    // Le rayon vient de milesDuRang, la règle de WME (rang → miles) : c'est la seule table du script,
+    // et elle suit celle du code de WME, qui ne reçoit pas cette valeur du serveur.
     function lireZones() {
         const areas = _compte.areas || [];
         const rangConnu = typeof _compte.rank === 'number';
@@ -1616,7 +1638,7 @@
         } catch (e) {
             btn.textContent = '✗';
             btn.title = t('xFail', e.message);
-            erreurGpx = t('xFail', e.message);
+            erreurGpx = t('xFail', escHtml(e.message));
             majPanneau();
             log('GPX ' + id.slice(0, 8) + ' : ' + e.message);
             setTimeout(() => { btn.textContent = avant; btn.title = t('xTitle'); }, 4000);
@@ -1943,6 +1965,7 @@ wz-card.drive-list-item:has(.wda-gpx) .list-item-card-info{padding-inline-end:82
             '<div id="wda-cache">…</div><button type="button" class="wda-btn wda-btn-sec" id="wda-effacer">' + t('pClear') + '</button>' },
         { id: 'badge', ico: '&#x2753;', titre: () => t('pWhat'), corps: km => t('pWhatText', km, VALID_DAYS) },
         { id: 'gpx', ico: '&#x2913;', titre: () => t('pGpx'), corps: () => t('pGpxText') },
+        { id: 'reseau', ico: '&#x1F310;', titre: () => t('pNet'), corps: () => t('pNetText') },
     ];
     // Section repliée : la flèche pointe vers le texte qui suit — vers la gauche en hébreu.
     const fleche = () => isRTL() ? '&#x25C0;' : '&#x25B6;';
@@ -2126,18 +2149,21 @@ wz-card.drive-list-item:has(.wda-gpx) .list-item-card-info{padding-inline-end:82
     //  INIT
     // =====================================================================
 
-    // ─── VERSION MINIMALE ET INTÉGRITÉ (consignes de l'auteur, 11/10/2026) ───────────────────────
-    // Au démarrage, le script lit version-min.json à la racine de son dépôt GitHub. Il NE DÉMARRE PAS :
+    // ─── VERSION MINIMALE ET INTÉGRITÉ ───────────────────────────────────────────────────────────
+    // Au démarrage, le script lit version-min.json à la racine de son dépôt GitHub (GET sans aucun
+    // paramètre que l'horodatage anti-cache ; rien d'autre ne part). Il NE DÉMARRE PAS :
     //  - si sa version est plus ancienne que `min` (version retirée après une correction) ;
     //  - si son code ne correspond pas à l'empreinte publiée pour sa version (`empreintes`) — copie
-    //    modifiée ou abîmée. L'empreinte est un SHA-256 du code, sans les lignes @downloadURL et
-    //    @updateURL que GreasyFork réécrit ;
-    //  - si le gestionnaire de scripts ne lui donne pas son code (Tampermonkey requis : choix de l'auteur) ;
+    //    modifiée ou abîmée. L'empreinte est un SHA-256 du texte de l'enveloppe _wmeIntegre (CRLF
+    //    ramenés à LF), donc indépendante de l'en-tête que GreasyFork réécrit ;
     //  - si sa version n'est pas publiée (absente de `empreintes`) — sauf pour l'auteur, qui essaie ses
     //    versions avant de les publier.
-    // Fichier injoignable ou illisible : le script démarre (une panne de GitHub ne doit pas paralyser
-    // les éditeurs). ⚠️ Tout cela tourne dans le navigateur : il arrête la copie périmée ou bricolée,
-    // pas celui qui retire ces lignes ; la vraie barrière reste côté Waze.
+    // Fichier injoignable ou illisible, ou texte de l'enveloppe indisponible : le script démarre (une
+    // panne de GitHub ne doit pas paralyser les éditeurs). ⚠️ Tout cela tourne dans le navigateur : il
+    // arrête la copie périmée ou bricolée, pas celui qui retire ces lignes ; la vraie barrière reste côté Waze.
+    // Ordre de publication qui en découle : l'empreinte d'une nouvelle version entre dans version-min.json
+    // AVANT sa mise en ligne sur GreasyFork (sinon elle ne démarre chez personne d'autre que l'auteur), et
+    // `min` n'est relevé qu'APRÈS (sinon les installés sont arrêtés sans mise à jour disponible).
     const _VM_URL = 'https://raw.githubusercontent.com/DrSlump34/WME-Driving-Areas/master/version-min.json';
     const _VM_MAJ = 'https://greasyfork.org/scripts/593493';
     const _vmCmp = (a, b) => {
@@ -2154,10 +2180,11 @@ wz-card.drive-list-item:has(.wda-gpx) .list-item-card-info{padding-inline-end:82
         } catch (e) { res(null); }
     });
     const _vmHx = t => { let x = 0x811c9dc5; for (let i = 0; i < t.length; i++) { x ^= t.charCodeAt(i); x = Math.imul(x, 0x01000193) >>> 0; } return x >>> 0; };
-    // L'auteur essaie ses versions avant de les publier. ⚠️ Le contrôle tourne au DÉBUT du démarrage, souvent
-    // AVANT que WME ait chargé le profil : getUserInfo() rend alors un pseudo vide (mesuré le 11/10/2026 —
-    // une version non publiée bloquée chez l'auteur). On attend donc le pseudo jusqu'à 10 s, puis on essaie
-    // la session Discuss (même site, mêmes cookies).
+    // L'auteur essaie ses versions avant de les publier ; son pseudo est reconnu par son empreinte FNV-1a.
+    // ⚠️ Le contrôle tourne au DÉBUT du démarrage, souvent AVANT que WME ait chargé le profil :
+    // getUserInfo() rend alors un pseudo vide. On attend donc le pseudo jusqu'à 10 s, puis on lit la
+    // session Discuss (même site, mêmes cookies ; la réponse ne sort pas du navigateur). Ce chemin ne sert
+    // que pour une version absente de `empreintes`.
     const _vmAuteur = async () => {
         const estAuteur = n => !!n && _vmHx(String(n).toLowerCase()) === 0xc0bef069;
         try {
@@ -2182,7 +2209,7 @@ wz-card.drive-list-item:has(.wda-gpx) .list-item-card-info{padding-inline-end:82
         const h = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t));
         return [...new Uint8Array(h)].map(b => b.toString(16).padStart(2, '0')).join('');
     };
-    // Rend null (démarrer) ou le motif du refus : 'retiree', 'modifiee', 'source', 'inconnue'.
+    // Rend null (démarrer) ou le motif du refus : 'retiree', 'modifiee', 'inconnue'.
     // L'empreinte calculée est écrite dans la console : c'est le contrôle de l'auteur au moment de publier.
     const _vmVerdict = async () => {
         // Le texte de l'enveloppe du script, tel que le navigateur l'a chargé (indépendant du gestionnaire).
@@ -2212,37 +2239,30 @@ wz-card.drive-list-item:has(.wda-gpx) .list-item-card-info{padding-inline-end:82
         const T = {
             fr: { retiree: `${n} v${v} est retirée : une version corrigée est publiée (v${m} ou plus récente). Le script ne démarre pas tant qu’il n’est pas mis à jour (Tampermonkey ▸ Rechercher des mises à jour).`,
                   modifiee: `${n} v${v} ne correspond pas au code publié (copie modifiée ou abîmée). Le script ne démarre pas : réinstallez-le depuis sa page officielle.`,
-                  source: `${n} a besoin de Tampermonkey pour vérifier son code : il ne démarre pas avec ce gestionnaire de scripts.`,
                   inconnue: `${n} v${v} n’est pas une version publiée. Le script ne démarre pas : installez-le depuis sa page officielle.`,
                   maj: 'Mettre à jour', page: 'Page officielle' },
             en: { retiree: `${n} v${v} has been withdrawn: a fixed version is published (v${m} or later). The script will not start until it is updated (Tampermonkey ▸ Check for updates).`,
                   modifiee: `${n} v${v} does not match the published code (modified or damaged copy). The script will not start: reinstall it from its official page.`,
-                  source: `${n} needs Tampermonkey to check its code: it will not start with this script manager.`,
                   inconnue: `${n} v${v} is not a published version. The script will not start: install it from its official page.`,
                   maj: 'Update', page: 'Official page' },
             it: { retiree: `${n} v${v} è stata ritirata: è pubblicata una versione corretta (v${m} o successiva). Lo script non si avvia finché non viene aggiornato (Tampermonkey ▸ Cerca aggiornamenti).`,
                   modifiee: `${n} v${v} non corrisponde al codice pubblicato (copia modificata o danneggiata). Lo script non si avvia: reinstallalo dalla sua pagina ufficiale.`,
-                  source: `${n} ha bisogno di Tampermonkey per verificare il proprio codice: non si avvia con questo gestore di script.`,
                   inconnue: `${n} v${v} non è una versione pubblicata. Lo script non si avvia: installalo dalla sua pagina ufficiale.`,
                   maj: 'Aggiorna', page: 'Pagina ufficiale' },
             de: { retiree: `${n} v${v} wurde zurückgezogen: eine korrigierte Version ist veröffentlicht (v${m} oder neuer). Das Skript startet erst nach dem Update (Tampermonkey ▸ Nach Updates suchen).`,
                   modifiee: `${n} v${v} entspricht nicht dem veröffentlichten Code (veränderte oder beschädigte Kopie). Das Skript startet nicht: von der offiziellen Seite neu installieren.`,
-                  source: `${n} braucht Tampermonkey, um seinen Code zu prüfen: mit diesem Skriptmanager startet es nicht.`,
                   inconnue: `${n} v${v} ist keine veröffentlichte Version. Das Skript startet nicht: von der offiziellen Seite installieren.`,
                   maj: 'Aktualisieren', page: 'Offizielle Seite' },
             es: { retiree: `${n} v${v} ha sido retirada: hay una versión corregida publicada (v${m} o posterior). El script no se inicia hasta que se actualice (Tampermonkey ▸ Buscar actualizaciones).`,
                   modifiee: `${n} v${v} no coincide con el código publicado (copia modificada o dañada). El script no se inicia: reinstálalo desde su página oficial.`,
-                  source: `${n} necesita Tampermonkey para verificar su código: no se inicia con este gestor de scripts.`,
                   inconnue: `${n} v${v} no es una versión publicada. El script no se inicia: instálalo desde su página oficial.`,
                   maj: 'Actualizar', page: 'Página oficial' },
             pt: { retiree: `${n} v${v} foi retirada: há uma versão corrigida publicada (v${m} ou mais recente). O script não arranca enquanto não for atualizado (Tampermonkey ▸ Procurar atualizações).`,
                   modifiee: `${n} v${v} não corresponde ao código publicado (cópia modificada ou danificada). O script não arranca: reinstale-o a partir da página oficial.`,
-                  source: `${n} precisa do Tampermonkey para verificar o seu código: não arranca com este gestor de scripts.`,
                   inconnue: `${n} v${v} não é uma versão publicada. O script não arranca: instale-o a partir da página oficial.`,
                   maj: 'Atualizar', page: 'Página oficial' },
             he: { retiree: `${n} v${v} הוסרה: פורסמה גרסה מתוקנת (v${m} ומעלה). הסקריפט לא יופעל עד שיעודכן (Tampermonkey ▸ חיפוש עדכונים).`,
                   modifiee: `${n} v${v} אינו תואם לקוד שפורסם (עותק ששונה או נפגם). הסקריפט לא יופעל: התקינו אותו מחדש מהדף הרשמי.`,
-                  source: `${n} זקוק ל-Tampermonkey כדי לאמת את הקוד שלו: הוא לא יופעל עם מנהל הסקריפטים הזה.`,
                   inconnue: `${n} v${v} אינה גרסה שפורסמה. הסקריפט לא יופעל: התקינו אותו מהדף הרשמי.`,
                   maj: 'עדכון', page: 'הדף הרשמי' },
         };
