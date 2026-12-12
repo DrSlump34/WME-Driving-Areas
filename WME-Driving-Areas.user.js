@@ -9,7 +9,7 @@
 // @name:he      WME Driving Areas
 // @icon         data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScyNCcgaGVpZ2h0PScyNCcgdmlld0JveD0nMCAwIDI0IDI0Jz48cmVjdCB4PSc0LjUnIHk9JzEuNScgd2lkdGg9JzE1JyBoZWlnaHQ9JzMnIHJ4PScxLjUnIGZpbGw9JyM2MDdkOGInLz48cmVjdCB4PSc0LjUnIHk9JzE5LjUnIHdpZHRoPScxNScgaGVpZ2h0PSczJyByeD0nMS41JyBmaWxsPScjNjA3ZDhiJy8+PHBhdGggZD0nTTYuNSA0LjUgSDE3LjUgTDEyLjkgMTIgTDE3LjUgMTkuNSBINi41IEwxMS4xIDEyIFonIGZpbGw9JyNlY2VmZjEnIHN0cm9rZT0nIzYwN2Q4Yicgc3Ryb2tlLXdpZHRoPScxLjQnIHN0cm9rZS1saW5lam9pbj0ncm91bmQnLz48cGF0aCBkPSdNOC42IDYuMiBIMTUuNCBMMTIgMTEgWicgZmlsbD0nI2ZiOGMwMCcvPjxwYXRoIGQ9J00xMiAxNS4yIEwxNS42IDE4LjIgSDguNCBaJyBmaWxsPScjZmI4YzAwJy8+PC9zdmc+
 // @namespace    https://github.com/DrSlump34
-// @version      0.09.12
+// @version      0.10.00
 // @description  Shows how long your driving-based editing rights will last, next to the WME location label — rebuilt from your drive history. Adds a GPX export and a countdown to each drive. At startup it reads its minimum version on GitHub (a withdrawn version does not start).
 // @description:fr Affiche le temps restant sur vos droits d'édition obtenus en roulant, à côté du libellé de localisation de WME — reconstruit depuis l'historique des trajets. Ajoute un export GPX et un décompte à chaque trajet. Au démarrage, il lit sa version minimale sur GitHub (une version retirée ne démarre pas).
 // @description:de Zeigt neben der WME-Ortsanzeige, wie lange Ihre durch Fahrten erworbenen Bearbeitungsrechte noch gelten — rekonstruiert aus Ihrem Fahrtenverlauf. Mit GPX-Export und Countdown je Fahrt. Beim Start liest es seine Mindestversion auf GitHub (eine zurückgezogene Version startet nicht).
@@ -1408,9 +1408,22 @@
             for (const n of ['roads', 'segments', 'venues', 'closures']) {
                 try { z = Math.max(z, Number(await sdk.Map.getLayerZIndex({ layerName: n })) || 0); } catch (e) { }
             }
-            await sdk.Map.setLayerZIndex({ layerName: LAYER, zIndex: (z || 6000) + 100 });
+            zCalque = (z || 6000) + 100;
+            await sdk.Map.setLayerZIndex({ layerName: LAYER, zIndex: zCalque });
         } catch (e) { }
+        laisserPasserClics();
         calqueOk = true;
+    }
+    // Posé au-dessus des calques de WME, le <svg> du calque couvre toute la carte et prend le clic
+    // pour lui, même là où rien n'est tracé : plus aucun segment ne se sélectionnait (12/12/2026,
+    // traces affichées). Le pointerEvents:none du style ne vaut que pour les tracés ; il faut le
+    // poser aussi sur le conteneur du calque. Le SDK ne donne pas ce conteneur : on le reconnaît à
+    // son z-index, celui qu'on vient de lui donner.
+    let zCalque = 0;
+    function laisserPasserClics() {
+        if (!zCalque) return;
+        for (const d of document.querySelectorAll('.olLayerDiv'))
+            if (d.style.zIndex === String(zCalque)) d.style.pointerEvents = 'none';
     }
 
     // Les opérations sur le calque passent UNE PAR UNE : avec le SDK async, deux dessins
@@ -1441,6 +1454,7 @@
                 });
             }
             if (feats.length) await sdk.Map.addFeaturesToLayer({ layerName: LAYER, features: feats });
+            laisserPasserClics();
         } catch (err) { log('calque : ' + err.message); }
     }
 
@@ -1834,6 +1848,8 @@
 /* Onglet Scripts — les valeurs de WRP (qui reprend WCT via WJN), MESURÉES dans WME le 25/09/2026 sur
    les onglets de WCT, WJN et WRP : titre 13 px en #2196f3 (police des h2 de WME), version #9e9e9e,
    texte #2d3748, notes #566372, sections en capitales #2196f3, boutons en pilule, pied #9e9e9e.
+   0.10.00 : titres, sections et liens en #1565c0, version et pied en #566372 (le #2196f3 faisait 3,1:1
+   et le #9e9e9e 2,7:1 sur blanc) ; thème sombre calculé (bloc WDA-SOMBRE plus bas).
    La 0.07.00 avait d'abord pris le bleu foncé #1565c0 et des boutons carrés : écart relevé par l'auteur. */
 /* WME Studio, thème sombre : ses variables, toujours avec un repli. Sans Studio, ou en thème clair, ces règles ne s'appliquent pas. */
 html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #wda-sidebar { color: var(--wme-studio-text, #e8eaed); }
@@ -1846,15 +1862,15 @@ html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #wda-sid
 html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #wda-sidebar .wda-note { background: var(--wme-studio-input, #3a3f44); }
 html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #wda-sidebar .wda-lg { color: inherit; }
 #wda-sidebar{padding:10px 12px;font-family:'Rubik','Open Sans',sans-serif;font-size:12px;color:#2d3748}
-#wda-sidebar h2{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:#2196f3;margin:0 0 8px}
-#wda-sidebar h2 .wda-ver{font-size:11px;font-weight:400;color:#9e9e9e}
+#wda-sidebar h2{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:#1565c0;margin:0 0 8px}
+#wda-sidebar h2 .wda-ver{font-size:11px;font-weight:400;color:#566372}
 #wda-sidebar .wda-sb-ico{display:inline-flex}
 #wda-sidebar :focus-visible{outline:2px solid #2196f3;outline-offset:1px}
 .wda-sb-hint{font-size:11px;color:#566372;line-height:1.6;margin:0 0 6px}
 .wda-sb-maj{margin:0 0 8px;padding:5px 8px;border-radius:8px;background:#ffebee;color:#c62828;font-size:11px;font-weight:600}
 .wda-sb-maj[hidden]{display:none}
 .wda-sb-maj a{color:#c62828}
-.wda-sb-sec{font-size:11px;font-weight:700;color:#2196f3;text-transform:uppercase;letter-spacing:.05em;margin:14px 0 6px}
+.wda-sb-sec{font-size:11px;font-weight:700;color:#1565c0;text-transform:uppercase;letter-spacing:.05em;margin:14px 0 6px}
 .wda-toggle-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:6px}
 .wda-toggle-row>span{font-size:12px;font-weight:600;line-height:1.35}
 .wda-toggle{position:relative;width:36px;height:20px;flex-shrink:0;margin:0}
@@ -1876,8 +1892,8 @@ html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #wda-sid
 .wda-help-body{padding:7px 9px;font-size:11px;line-height:1.5;color:#2d3748}
 /* Pied : les liens (comme WJN), puis la mention 🔒. */
 .wda-sb-links{margin-top:12px;padding-top:10px;border-top:1px solid #dde3ea;font-size:11px;color:#566372;text-align:center}
-.wda-sb-links a{color:#2196f3}
-.wda-sb-foot{margin:10px 0 0;font-size:11px;color:#9e9e9e;line-height:1.6}
+.wda-sb-links a{color:#1565c0}
+.wda-sb-foot{margin:10px 0 0;font-size:11px;color:#566372;line-height:1.6}
 /* Boutons : la pilule de WRP. Plein = l'action principale (un seul), neutre = le reste. */
 #wda-sidebar .wda-btn{display:inline-flex;align-items:center;gap:5px;height:auto;min-height:0;padding:3px 10px;margin:0;
   border:none;border-radius:50px;font:600 11px 'Rubik','Open Sans',sans-serif;cursor:pointer;white-space:nowrap;background:#1976d2;color:#fff}
@@ -2271,6 +2287,224 @@ wz-card.drive-list-item:has(.wda-gpx) .list-item-card-info{padding-inline-end:82
         d.appendChild(a); d.appendChild(x);
         (document.body || document.documentElement).appendChild(d);
     };
+    // ==WDA-SOMBRE== — thème sombre, méthode de WME BAN Coverage 0.31.06 (remarque de kpouer, 09/12/2026).
+    // Quand sombre ? Quand WME l'est : WME Dark Mode (wz-theme="dark" sur <html>) ou WME Studio sombre ou noir
+    // (data-wme-studio-theme). Décision de l'auteur, 12/12/2026 : PAS le système — Windows sombre avec un WME clair (Studio
+    // désactivé) laissait panneaux et bulles sombres dans une page blanche. Suivi en direct (activer/désactiver Studio).
+    // Les conteneurs logés DANS un panneau de WME (#wda-badge) gardent leur classe à part (« -wme ») : même règle aujourd'hui.
+    // Comment ? Pas de seconde feuille écrite à la main : au démarrage, on relit NOTRE feuille et on en tire la version sombre
+    // de chaque couleur, sur nos seuls éléments (id « wda-… » ou à l'intérieur) : fond clair ⇒ sombre, texte foncé ⇒ clair,
+    // même teinte ; les couleurs soutenues restent. Tout en !important : WME Dark Mode impose sa couleur à tous les boutons
+    // et titres (!important), et nos règles d'état (survol, interrupteur allumé…) gardent entre elles leur ordre et leur poids.
+    const SOMBRE_CLASSE = 'wda-sombre';
+    const SOMBRE_WME = ['wda-badge'];   // conteneurs logés dans un panneau de WME : ils suivent le thème de WME
+    const themeWmeSombre = () => {
+        const h = document.documentElement, st = h.getAttribute('data-wme-studio-theme');
+        return h.getAttribute('wz-theme') === 'dark' || st === 'dark' || st === 'black';
+    };
+    const themeSombre = themeWmeSombre;
+    const cssSombre = (sheet) => {
+        const P = 'wda', C = SOMBRE_CLASSE;
+        const DANS = SOMBRE_WME.map(i => `#${i}, #${i} *`).join(', ');
+        // Deux portées : nos éléments hors panneaux de WME (classe système), nos éléments dans un panneau de WME (classe « -wme »).
+        const PORTEES = [[C, `:is([id^="${P}-"],[id^="${P}-"] *)` + (DANS ? `:not(${DANS})` : '')]];
+        if (DANS) PORTEES.push([`${C}-wme`, `:is(${DANS})`]);
+        const hex = (h) => {
+            h = h.slice(1);
+            if (h.length <= 4) h = [...h].map(c => c + c).join('');
+            return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16), h.length === 8 ? parseInt(h.slice(6, 8), 16) / 255 : 1];
+        };
+        const tsl = ([r, g, b]) => {
+            r /= 255; g /= 255; b /= 255;
+            const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2;
+            let h = 0, s = 0;
+            if (mx !== mn) {
+                const d = mx - mn;
+                s = l > .5 ? d / (2 - mx - mn) : d / (mx + mn);
+                h = (mx === r ? (g - b) / d + (g < b ? 6 : 0) : mx === g ? (b - r) / d + 2 : (r - g) / d + 4) / 6;
+            }
+            return [h * 360, s * 100, l * 100];
+        };
+        const ecrit = (h, s, l, a) => a < 1 ? `hsla(${h.toFixed(0)},${s.toFixed(0)}%,${l.toFixed(0)}%,${+a.toFixed(3)})`
+            : `hsl(${h.toFixed(0)},${s.toFixed(0)}%,${l.toFixed(0)}%)`;
+        // Rôles : un fond pâle devient sombre (écart entre deux fonds gardé × 0,75, plafond 34 %, saturation tirée de la
+        // chroma réelle), un trait pâle un peu moins, un texte foncé devient clair (coloré : 74 %) ; le reste ne bouge pas.
+        const chroma = (s, l) => s * (1 - Math.abs(2 * l / 100 - 1));
+        const satPour = (Ch, l2, plafond) => Math.min(plafond, Ch / Math.max(1 - Math.abs(2 * l2 / 100 - 1), .01));
+        const ROLE = {
+            fond: (h, s, l) => {
+                if (!(l > 50 && (s < 45 || l > 80))) return [h, s, l];
+                const l2 = Math.min(13 + (100 - l) * .75, 34);
+                return [h, satPour(1.3 * chroma(s, l), l2, s * .55), l2];
+            },
+            trait: (h, s, l) => {
+                if (!(l > 50 && (s < 45 || l > 70))) return [h, s, l];
+                const l2 = 24 + (100 - l) * .35;
+                return [h, satPour(1.6 * chroma(s, l), l2, s * .5), l2];
+            },
+            texte: (h, s, l) => l >= 62 ? [h, s, l] : s >= 40 ? [h, Math.min(s, 80), 74] : [h, Math.min(s, 90), Math.max(100 - l * .55, 66)],
+        };
+        // Jetons sombres écrits à la main, sur la palette de WME (Material de Google) : ils l'emportent sur le calcul.
+        // Bleu : clair (#8ab4f8) pour un texte ou un trait, posé (#3976c2, blanc dessus 4,6:1) pour un fond plein.
+        const JETONS = {
+            [`--${P}-surface`]: '#202124', [`--${P}-bg`]: '#292a2d', [`--${P}-border`]: '#3c4043',
+            [`--${P}-text`]: '#e8eaed', [`--${P}-text2`]: '#bdc1c6', [`--${P}-grey`]: '#9aa0a6',
+            [`--${P}-blue`]: '#8ab4f8', [`--${P}-blue-dk`]: '#8ab4f8', [`--${P}-blue-btn`]: '#3976c2',
+        };
+        const COUL = /#[0-9a-fA-F]{3,8}\b|rgba?\([^)]*\)|\b(white|black)\b/g;
+        const VARS = {};   // variables de NOTRE :root (pas celles posées en ligne)
+        for (const r of sheet.cssRules)
+            if (r.selectorText === ':root' && r.style)
+                for (let i = 0; i < r.style.length; i++)
+                    if (r.style[i].startsWith('--')) VARS[r.style[i]] = r.style.getPropertyValue(r.style[i]).trim();
+        // Un bleu de remplissage écrit comme texte prend le bleu clair, un bleu de texte posé en fond le bleu soutenu.
+        const BLEU = { texte: [[`--${P}-blue-btn`, `--${P}-blue-dk`]], fond: [[`--${P}-blue`, `--${P}-blue-btn`], [`--${P}-blue-dk`, `--${P}-blue-btn`]] };
+        const conv = (val, role) => (BLEU[role] || []).reduce((v, [de, vers]) => v.split(`var(${de})`).join(`var(${vers})`), val)
+            .replace(/var\((--[\w-]+)(?:,[^()]*)?\)/g, (m, n) => n in JETONS ? m : VARS[n] && /^(#[0-9a-fA-F]{3,8}|rgba?\([^)]*\))$/.test(VARS[n]) ? VARS[n] : m)
+            .replace(COUL, (m) => {
+                let c;
+                if (m[0] === '#') c = hex(m);
+                else if (m === 'white') c = [255, 255, 255, 1];
+                else if (m === 'black') c = [0, 0, 0, 1];
+                else { const p = m.match(/[\d.]+/g).map(Number); c = [p[0], p[1], p[2], p.length > 3 ? p[3] : 1]; }
+                if (c[3] === 0) return m;
+                const t = tsl(c), [h, s, l] = ROLE[role](...t);
+                // Blancs et gris pâles neutres : sous Studio sombre ils prennent SES gris (variables posées plus bas),
+                // sinon la valeur calculée. Sans ça, une fenêtre écrite en dur resterait #212121 dans un Studio gris-vert.
+                const neutre = c[3] === 1 && t[1] < 12;
+                const st = neutre && role === 'fond' ? (t[2] >= 97 ? 0 : t[2] >= 88 ? 1 : -1)
+                    : neutre && role === 'trait' && t[2] >= 80 ? 2 : -1;
+                return st < 0 ? ecrit(h, s, l, c[3]) : `var(--${P}-st${st}, ${ecrit(h, s, l, c[3])})`;
+            });
+        const ROLES = {
+            color: 'texte', fill: 'texte', 'caret-color': 'texte', 'text-decoration-color': 'texte',
+            'background-color': 'fond', 'background-image': 'fond',
+            stroke: 'trait', 'outline-color': 'trait', 'box-shadow': 'trait',
+            'border-top-color': 'trait', 'border-right-color': 'trait', 'border-bottom-color': 'trait', 'border-left-color': 'trait',
+        };
+        const roleVar = (n) => /text|txt|ink|fg|lbl|label/i.test(n) ? 'texte' : /border|line|trait|sep/i.test(n) ? 'trait'
+            : /surface|bg|fond|back|paper/i.test(n) ? 'fond' : null;
+        const coupe = (s) => {   // virgules du premier niveau seulement (pas celles de :is(…) ni des [attr])
+            const out = []; let d = 0, cur = '';
+            for (const ch of s) {
+                if (ch === '(' || ch === '[') d++; else if (ch === ')' || ch === ']') d--;
+                if (ch === ',' && d === 0) { out.push(cur.trim()); cur = ''; } else cur += ch;
+            }
+            if (cur.trim()) out.push(cur.trim());
+            return out;
+        };
+        const pose = (s, portee) => {    // la portée va sur l'élément visé, avant un éventuel pseudo-élément
+            const i = s.search(/::|:(before|after|placeholder|marker|selection)\b/);
+            return i < 0 ? s + portee : s.slice(0, i) + portee + s.slice(i);
+        };
+        // « regle(sel, decl) » écrit la règle pour chaque portée (système, puis panneaux de WME).
+        const regle = (sels, decl) => PORTEES.map(([cl, po]) => `${sels.map(s => `html.${cl} ${pose(s, po)}`).join(', ')} { ${decl} }`).join('\n');
+        const jetons = `{ ${Object.entries(JETONS).map(([k, v]) => `${k}: ${v}`).join('; ')} }`;
+        const STUDIO_SOMBRE = '[data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]';
+        const jetonsStudio = `{ --${P}-surface: var(--wme-studio-surface, #202124); --${P}-bg: var(--wme-studio-surface-3, #292a2d); --${P}-border: var(--wme-studio-border, #3c4043); --${P}-text: var(--wme-studio-text, #e8eaed); --${P}-text2: var(--wme-studio-text-secondary, #bdc1c6); --${P}-grey: var(--wme-studio-text-muted, #9aa0a6); --${P}-st0: var(--wme-studio-surface, #202124); --${P}-st1: var(--wme-studio-surface-3, #292a2d); --${P}-st2: var(--wme-studio-border, #3c4043) }`;
+        const racineDecl = [];   // variables du :root converties : reprises sur les conteneurs logés dans WME
+        const lignes = [
+            `html.${C} [id^="${P}-"]:not([id^="${P}-"] *)${DANS ? `:not(${DANS})` : ''} { color-scheme: dark; color: #e8eaed; }`,
+            ...SOMBRE_WME.map(i => `html.${C}-wme #${i} { color-scheme: dark; color: #e8eaed; }`),
+            `html.${C} :is(#${P}-sidebar, #${P}-pane) { background: var(--${P}-surface, #202124); border-radius: 8px; }`,   // panneau de l'onglet (« -pane » chez Route Preview)
+            regle(['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'legend', '.label-text'], 'color: inherit !important'),
+            // Bouton sans fond à nous : en sombre, le navigateur lui donne son gris (#6b6b6b) et WME son texte #3d3d3d (2:1).
+            // Sans !important : toute règle du script (réécrite, elle, en !important) et tout style en ligne l'emportent.
+            regle(['button'], 'color: inherit; background-color: #3c4043'),
+        ];
+        const parcourt = (regles, media) => {
+            for (const r of regles) {
+                if (r.cssRules && r.media) { parcourt(r.cssRules, r.media.mediaText); continue; }
+                if (!r.selectorText || !r.style) continue;
+                const decl = [], vus = new Set();
+                for (let i = 0; i < r.style.length; i++) {
+                    const p = r.style[i], v = r.style.getPropertyValue(p);
+                    if (p.startsWith('--')) {
+                        const ro = roleVar(p);
+                        if (ro && conv(v, ro) !== v) decl.push(`${p}: ${conv(v, ro)}`);
+                        continue;
+                    }
+                    const ro = ROLES[p];
+                    if (!ro) continue;
+                    if (!v) {   // raccourci écrit avec var() : ses propriétés détaillées sont vides, on reprend le raccourci
+                        const rac = p.startsWith('background') ? ['background'] : p.startsWith('border') ? ['border-color', 'border', 'border-top', 'border-right', 'border-bottom', 'border-left']
+                            : p.startsWith('outline') ? ['outline'] : [];
+                        for (const sh of rac) {
+                            const vs = r.style.getPropertyValue(sh);
+                            if (vs && !vus.has(sh)) { vus.add(sh); decl.push(`${sh}: ${conv(vs, ro)} !important`); }
+                        }
+                        continue;
+                    }
+                    if (p === 'background-image' && v === 'none') continue;
+                    decl.push(`${p}: ${conv(v, ro)} !important`);
+                }
+                if (!decl.length) continue;
+                const sels = coupe(r.selectorText);
+                const racine = sels.some(s => /^(:root|html)$/.test(s));
+                const autres = sels.filter(s => !/^(:root|html)\b/.test(s));   // les règles « WME Studio » (html:is…) restent à part
+                let l = '';
+                if (racine) racineDecl.push(...decl.map(d => d.replace(' !important', '')));
+                if (racine) l += PORTEES.map(([cl]) => `html.${cl} { ${decl.map(d => d.replace(' !important', '')).join('; ')} }`).join('\n');
+                if (autres.length) l += (l ? '\n' : '') + regle(autres, decl.join('; '));
+                if (l) lignes.push(media ? `@media ${media} { ${l} }` : l);
+            }
+        };
+        try { parcourt(sheet.cssRules, ''); } catch (e) { log('thème sombre : ' + e.message); }
+        // Écrits APRÈS le calcul (même poids, donc ils l'emportent) : jetons, interrupteurs.
+        lignes.push(
+            ...PORTEES.map(([cl]) => `html.${cl} ${jetons}`),
+            // Les variables héritent : posées sur <html>, les jetons sombres gagneraient aussi les conteneurs logés dans WME
+            // quand seul le système est sombre. On leur rend les valeurs claires, puis les sombres quand WME est sombre.
+            ...SOMBRE_WME.flatMap(i => [
+                `html.${C} #${i} { ${Object.entries(VARS).map(([k, v]) => `${k}: ${v}`).join('; ')} }`,
+                `html.${C}-wme #${i} { ${[...racineDecl, ...Object.entries(JETONS).map(([k, v]) => `${k}: ${v}`)].join('; ')} }`,
+            ]),
+            // WME Studio sombre : nos jetons prennent SES couleurs (sinon panneau gris-bleu Google dans un Studio gris-vert).
+            // Plus spécifique que les jetons ci-dessus et que la remise à zéro des conteneurs logés dans WME.
+            ...PORTEES.map(([cl]) => `html.${cl}:is(${STUDIO_SOMBRE}) ${jetonsStudio}`),
+            ...SOMBRE_WME.map(i => `html.${C}-wme:is(${STUDIO_SOMBRE}) #${i} ${jetonsStudio}`),
+            // Boutons de la colonne de la carte sous Studio : on copie les boutons natifs, qui changent selon la disposition.
+            // Flottant (Studio pose data-wme-studio-compact="on" ; data-wme-studio-layout, vu d'abord, n'apparaît qu'après un changement de disposition et disparaît au rechargement) : transparents sur le rail, sans ombre. Standard (attribut absent) :
+            // fond plein de Studio, coins de Studio, ombre gardée — transparents, ils disparaîtraient sur la carte.
+            // :not(#…) ×2 : plus spécifique que les règles sombres générées (#id:is(#id, #id *) sous html.classe).
+            `html[data-wme-studio][data-wme-studio-compact="on"] :is(#${P}-fab-wrap, #${P}-fab-wrap > button, #${P}-fab-btn):not(#${P}-s1):not(#${P}-s2) { background: transparent !important; border-color: transparent !important; box-shadow: none !important; border-radius: var(--wme-studio-button-radius, 10px) !important }`,
+            `html[data-wme-studio]:not([data-wme-studio-compact="on"]) :is(#${P}-fab-wrap, #${P}-fab-wrap > button, #${P}-fab-btn):not(#${P}-s1):not(#${P}-s2) { background: var(--wme-studio-surface, #fff) !important; border-color: transparent !important; border-radius: var(--wme-studio-button-radius, 10px) !important }`,
+            `html[data-wme-studio] :is(#${P}-fab-wrap:hover, #${P}-fab-wrap:hover > button, #${P}-fab-btn:hover):not(#${P}-s1):not(#${P}-s2) { background: var(--wme-studio-hover, rgba(128,128,128,.18)) !important }`,
+            // Bouton « fenêtre ouverte » (.actif) : les trois règles ci-dessus effaçaient son fond (relecture indépendante, 12/12/2026).
+            `html[data-wme-studio] #${P}-fab-wrap:has(.actif):not(#${P}-s1):not(#${P}-s2):not(#${P}-s3) { background: #e3f2fd !important }`,
+            `html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #${P}-fab-wrap:has(.actif):not(#${P}-s1):not(#${P}-s2):not(#${P}-s3) { background: rgba(138,180,248,.24) !important }`,
+            // Interrupteur : rail et rond sont des traits de contrôle, pas des fonds (rail éteint bordé #9aa0a6 : 6,1:1).
+            regle([`.${P}-toggle-slider`], 'background: #5f6368 !important; box-shadow: inset 0 0 0 1px #9aa0a6 !important'),
+            regle([`.${P}-toggle-slider::before`], 'background: #e8eaed !important'),
+            regle([`.${P}-toggle input:checked + .${P}-toggle-slider`], `background: var(--${P}-blue-btn) !important; box-shadow: none !important`),
+            regle([`.${P}-toggle input:checked + .${P}-toggle-slider::before`], 'background: #fff !important'),
+            // Pastille orange/jaune : fond saturé inchangé, donc texte foncé gardé (#1a1a1a : 5,0 et 6,2:1 ; éclairci il tombait à 3,05 et 2,47:1).
+            regle(['#wda-badge.wda-orange', '#wda-badge.wda-jaune'], 'color: #1a1a1a !important'),
+        );
+        // Couleurs écrites EN LIGNE dans le code (style="color:#1976d2…") : la feuille ne les voit pas. Relevées à la pose
+        // du bloc, converties ici selon leur rôle ; trois écritures possibles de la propriété dans l'attribut.
+        const EN_LIGNE = [];
+        for (const [p, v] of EN_LIGNE) {
+            const ro = p === 'color' ? 'texte' : p.startsWith('border') ? 'trait' : 'fond';
+            const sels = [`[style^="${p}:${v}"]`, `[style*=";${p}:${v}"]`, `[style*="; ${p}:${v}"]`, `[style*=" ${p}: ${v}"]`, `[style^="${p}: ${v}"]`];
+            lignes.push(regle(sels, `${p === 'background' ? 'background-color' : p}: ${conv(v, ro)} !important`));
+        }
+        return lignes.join('\n');
+    };
+    const suivreThemeSombre = (st) => {
+        const sp = document.createElement('style');
+        sp.id = 'wda-style-sombre';
+        sp.textContent = cssSombre(st.sheet);
+        document.head.appendChild(sp);
+        const maj = () => {
+            document.documentElement.classList.toggle(SOMBRE_CLASSE, themeSombre());
+            document.documentElement.classList.toggle(SOMBRE_CLASSE + '-wme', themeWmeSombre());
+        };
+        maj();
+        new MutationObserver(maj).observe(document.documentElement, { attributes: true, attributeFilter: ['wz-theme', 'data-wme-studio-theme', 'data-wme-studio'] });
+    };
+    // ==/WDA-SOMBRE==
+
     // Vrai si le script ne doit pas démarrer : le bandeau est posé, et l'appelant s'arrête.
     const _vmBloque = async () => { const j = await _vmVerdict(); if (j) { _vmBandeau(j); return true; } return false; };
     const init = async () => {
@@ -2288,6 +2522,7 @@ wz-card.drive-list-item:has(.wda-gpx) .list-item-card-info{padding-inline-end:82
         const st = document.createElement('style');
         st.textContent = CSS;
         document.head.appendChild(st);
+        try { suivreThemeSombre(st); } catch (e) { log('thème sombre : ' + e.message); }
 
         try {
             const res = await sdk.Sidebar.registerScriptTab();
