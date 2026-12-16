@@ -9,7 +9,7 @@
 // @name:he      WME Driving Areas
 // @icon         data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScyNCcgaGVpZ2h0PScyNCcgdmlld0JveD0nMCAwIDI0IDI0Jz48cmVjdCB4PSc0LjUnIHk9JzEuNScgd2lkdGg9JzE1JyBoZWlnaHQ9JzMnIHJ4PScxLjUnIGZpbGw9JyM2MDdkOGInLz48cmVjdCB4PSc0LjUnIHk9JzE5LjUnIHdpZHRoPScxNScgaGVpZ2h0PSczJyByeD0nMS41JyBmaWxsPScjNjA3ZDhiJy8+PHBhdGggZD0nTTYuNSA0LjUgSDE3LjUgTDEyLjkgMTIgTDE3LjUgMTkuNSBINi41IEwxMS4xIDEyIFonIGZpbGw9JyNlY2VmZjEnIHN0cm9rZT0nIzYwN2Q4Yicgc3Ryb2tlLXdpZHRoPScxLjQnIHN0cm9rZS1saW5lam9pbj0ncm91bmQnLz48cGF0aCBkPSdNOC42IDYuMiBIMTUuNCBMMTIgMTEgWicgZmlsbD0nI2ZiOGMwMCcvPjxwYXRoIGQ9J00xMiAxNS4yIEwxNS42IDE4LjIgSDguNCBaJyBmaWxsPScjZmI4YzAwJy8+PC9zdmc+
 // @namespace    https://github.com/DrSlump34
-// @version      0.10.00
+// @version      0.11.00
 // @description  Shows how long your driving-based editing rights will last, next to the WME location label — rebuilt from your drive history. Adds a GPX export and a countdown to each drive. At startup it reads its minimum version on GitHub (a withdrawn version does not start).
 // @description:fr Affiche le temps restant sur vos droits d'édition obtenus en roulant, à côté du libellé de localisation de WME — reconstruit depuis l'historique des trajets. Ajoute un export GPX et un décompte à chaque trajet. Au démarrage, il lit sa version minimale sur GitHub (une version retirée ne démarre pas).
 // @description:de Zeigt neben der WME-Ortsanzeige, wie lange Ihre durch Fahrten erworbenen Bearbeitungsrechte noch gelten — rekonstruiert aus Ihrem Fahrtenverlauf. Mit GPX-Export und Countdown je Fahrt. Beim Start liest es seine Mindestversion auf GitHub (eine zurückgezogene Version startet nicht).
@@ -2551,10 +2551,30 @@ wz-card.drive-list-item:has(.wda-gpx) .list-item-card-info{padding-inline-end:82
         chargerSiVieux();
         verifierMaj();
 
-        // Le panneau « Vos trajets » se construit et se repagine sans qu'aucun événement du SDK
-        // ne le signale. Un sondage d'une seconde coûte une querySelector et suffit ; il sort
-        // immédiatement quand le panneau n'est pas affiché.
-        setInterval(() => { poserBoutonsGPX().catch(e => log('boutons GPX : ' + e.message)); }, 1000);
+        // 0.11.00 — WME v2.385 signale l'ouverture du sous-onglet « Trajets » (`wme-sidebar-sub-tab-opened`,
+        // subTabName « drives », onglet « your_map » : mesuré le 16/12/2026). La liste se repagine ensuite sans
+        // événement : tant que « Trajets » est ouvert, le panneau est OBSERVÉ (une passe 150 ms après le dernier
+        // changement). Le sondage d'une seconde devient un secours de 5 s (WME plus ancien, ouverture directe par
+        // l'adresse) ; il sort aussitôt quand le panneau n'est pas affiché.
+        const passeGPX = () => { poserBoutonsGPX().catch(e => log('boutons GPX : ' + e.message)); };
+        let obsTrajets = null, attenteTrajets = null;
+        const surveillerTrajets = (ouvert) => {
+            if (obsTrajets) { obsTrajets.disconnect(); obsTrajets = null; }
+            clearTimeout(attenteTrajets);
+            if (!ouvert) return;
+            const panneau = document.getElementById('sidepanel-your-map');
+            if (panneau) {
+                obsTrajets = new MutationObserver(() => { clearTimeout(attenteTrajets); attenteTrajets = setTimeout(passeGPX, 150); });
+                obsTrajets.observe(panneau, { childList: true, subtree: true });
+            }
+            passeGPX();
+        };
+        try {
+            sdk.Events.on({ eventName: 'wme-sidebar-sub-tab-opened', eventHandler: e => surveillerTrajets(!!e && e.subTabName === 'drives') });
+            sdk.Events.on({ eventName: 'wme-sidebar-tab-opened', eventHandler: e => { if (!e || e.tabName !== 'your_map') surveillerTrajets(false); } });
+        } catch (e) { log('événements du panneau : ' + e.message); }
+        if (document.querySelector('wz-card.drive-list-item')) surveillerTrajets(true);
+        setInterval(passeGPX, 5000);
 
         // Le décompte vieillit tout seul : sans ce rafraîchissement, une pastille posée gardait sa
         // valeur tant que la page restait ouverte, et un droit expiré pouvait encore afficher J-1
